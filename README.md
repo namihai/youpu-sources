@@ -2,7 +2,7 @@
 
 ![Namihai Studio](https://img.shields.io/badge/Namihai_Studio-youpu--sources-black)
 ![Updated](https://img.shields.io/badge/updated-2026--12--21-green)
-![Sources](https://img.shields.io/badge/sources-177-blue)
+![Sources](https://img.shields.io/badge/sources-184-blue)
 
 ![youpu-sources cover](docs/images/cover.png)
 
