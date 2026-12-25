@@ -1,8 +1,8 @@
 # youpu-sources
 
 ![Namihai Studio](https://img.shields.io/badge/Namihai_Studio-youpu--sources-black)
-![Updated](https://img.shields.io/badge/updated-2026--12--21-green)
-![Sources](https://img.shields.io/badge/sources-184-blue)
+![Updated](https://img.shields.io/badge/updated-2026--12--23-green)
+![Sources](https://img.shields.io/badge/sources-189-blue)
 
 ![youpu-sources cover](docs/images/cover.png)
 
