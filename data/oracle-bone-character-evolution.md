@@ -1,40 +1,28 @@
 ---
-title: "甲骨文特征演化数据集"
-summary: "覆盖甲骨文、金文、篆书、春秋文字、战国文字和隶书六类时期或书体的古文字图像数据集。"
+title: "甲骨文特征演化数据集（EVOBC）"
+summary: "按现代汉字标签关联甲骨文、金文、篆书、春秋文字、战国文字与隶书的古字形图像与索引。"
 canonical_url: "https://github.com/RomanticGodVAN/character-Evolution-Dataset"
-publisher: "character-Evolution-Dataset"
+publisher: "Haisu Guan、Jinpeng Wan 等研究团队"
 modality: "image"
 access_level: "open"
-tags: ["甲骨文", "古文字演化", "汉字字形", "图像识别", "计算机视觉", "金文", "篆书", "GitHub", "CC BY-NC-ND 4.0"]
+tags: [甲骨文, 古文字演化, 汉字字形, 金文, 篆书, EVOBC]
 ---
 
-# 甲骨文特征演化数据集
-## 要点
-- 本数据集覆盖六个历史时期，分别是甲骨文（公元前15世纪）、金文（公元前13世纪至公元前221年）、篆书（公元前11世纪到公元前8世纪）、春秋文字（公元前770年到公元前476年）、战国文字（公元前475到公元前221年）和隶书（公元前221年至公元220年）。
-- 共包含229170张单字图像，覆盖13714个现代汉字类别，其中90882来自图书，138288张来自网站。
-- 许可协议：CC BY-NC-ND 4.0。（GitHub仓库没有协议，论文采用此协议）
-- 数据大小：4.18GB
-- 论文链接：https://arxiv.org/abs/2401.12467
-- URL：https://github.com/RomanticGodVAN/character-Evolution-Dataset
-## 数据概述
-本数据集是一个以现代汉字类别为统一标签的古文字图像集合，由论文作者从殷契文渊、国学大师及《甲骨文字编》《西周金文字编》《春秋文字字形表》《战国文字字形表》等来源提取整理。论文报告 229,170 张图像和 13,714 个类别，覆盖甲骨文、金文、篆书、春秋文字、战国文字和隶书六类时期或书体标签，目标是支持计算机视觉与甲骨文辅助释读研究。
-## 收录内容与边界
-文件夹中含 13,714 个唯一现代汉字标签及 229,170 条图像记录，Google Drive 提供约 864 MB 的完整 ZIP。按索引统计，甲骨文图像 75,681 张、金文 47,314 张、篆书 13,434 张、春秋文字 9,131 张、战国文字 80,042 张、隶书 3,568 张。数据覆盖高度稀疏：7,561 个类别仅有一个时期，1,583 个类别同时具有甲骨文和后续时期样本，只有 516 个类别覆盖全部六类标签；其中两个类别在索引中没有图像。因此 13,714 代表所有时期标签的并集，不能理解为 13,714 条完整汉字演变链。
-## 数据结构
-```.
-├── Data
-│   ├── EVOBC
-│   │   ├── ID1
-│   │   │   ├── ID1_Source_Era_Another_numbers.jpg
-│   │   │   └── ...
-│   │   ├── ID2
-│   │   │   ├── ID2_Source_Era_Another_numbers.jpg
-│   │   │   └── ...
-│   │   └── ...
-│   └── OBC
-│       ├── ID1
-│       │   ├── ID1_Source_Era_Another_numbers.jpg
-│       │   └── ...
-│       └── ...
-└── ...
-```
+# 甲骨文特征演化数据集（EVOBC）
+
+甲骨文、金文和篆书中的“安”字，在形态上能看出怎样的联系？EVOBC 将来自不同古文字著录与数字资源的单字图像，以现代汉字类别为索引，方便跨书体寻找对应材料。它与单一时期的识别库不同，主要价值在于让同一字头的不同历史字形在同一数据结构下比较。
+
+[研究团队论文](https://arxiv.org/abs/2401.12467)报告 229,170 张字形图片、13,714 个现代汉字类别，项目使用六种时期或书体标签。根据实际读取的[作者图像索引](https://raw.githubusercontent.com/RomanticGodVAN/character-Evolution-Dataset/main/List_of_EVOBC.json)，甲骨文 75,681 张、金文 47,314 张、篆书 13,434 张、春秋文字 9,131 张、战国文字 80,042 张、隶书 3,568 张。并非所有字都有完整历史链条，13,714 个索引条目只有 516 个覆盖全部六种标签，且 2 个索引条目无图像记录。
+
+## 同一个字，在索引里怎样组织？
+
+以“安”（ID `02363`）为例，索引中包含 55 张甲骨文、26 张金文、2 张篆书、6 张春秋文字、163 张战国文字及 1 张隶书记录。其中 `02363_Book_BI_1.png` 是标作金文的书籍来源样本。每个条目保存字头、编号和对应图像文件清单，图像还包含来源和时期编码；另有 `Key&Value.json` 建立编号与字头的对应。
+
+同一个标签下的图片可以辅助观察字形差别，但图像数量与时间分布并不均衡；六种标签也有时间重叠，并不是严格连续且互斥的六个历史阶段。分类关联不能直接证明具体字形的演变路线或年代，研究者仍需查原始著录。
+
+## 下载与使用
+
+- **项目说明：**[GitHub](https://github.com/RomanticGodVAN/character-Evolution-Dataset)，[2024 年论文](https://arxiv.org/abs/2401.12467)；已读取作者图像索引（23.25 MB），未下载全量图像。
+- **获取：**[Hugging Face](https://huggingface.co/datasets/HaisuGuan/EVOBC/tree/main)列不同语言命名的 Data-CN.zip（约 4.94 GB）和 Data-EN.zip（约 5.10 GB）。[Figshare v4](https://figshare.com/articles/figure/Data-EN_7z/24979983)另归档 Data-EN.7z；这是同一项目的相关归档，不等同于 HF ZIP，不应把文件体积或样本数相加。
+- **许可：**作者 GitHub 和 Hugging Face 声明 CC BY-NC-SA 4.0；Figshare v4 标签为 CC BY 4.0。不同入口的说明有冲突，原书籍与网站图片的第三方权利亦须核查，不能据此保证商业再利用。
+- **关联条目：**[EVOBC Figshare 归档](https://github.com/namihai/youpu-sources/blob/main/data/chinese-character-evolution-data.md)，不是新的独立数据集。
